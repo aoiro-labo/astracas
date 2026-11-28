@@ -1,7 +1,17 @@
-# acasinfo
+# AstraCas
 
-ACAS（新CAS）チップの情報を PC/SC 経由で読み取るツールです。
-`casinfo Mk-II` の ACAS 版にあたるコンソール版と GUI 版を用意しています。
+ACAS（新CAS）チップを PC/SC 経由で調べるためのプロジェクトです。
+`CobaltCas`（青色 B-CAS カードのソフト版）にあやかり、
+星（Astra）と ISDB-S3 の衛星放送から名前を取りました。
+
+現在は物理カードを使う解析ツールと、APDU 中継の土台を揃えています。
+ソフトカード化の調査状況は [docs/softcard-research.md](docs/softcard-research.md) にまとめています。
+
+## 収録ツール
+
+- `acasinfo.py` / `acasinfo_gui.py` — `casinfo Mk-II` の ACAS 版（コンソール / GUI）
+- `astracas_proxy.py` — 物理 ACAS チップを TCP で共有する APDU 中継
+
 
 動作確認環境は SCR3310 ＋ Acasicカード（ACAS チップ）で、ATR は
 `3B F0 13 00 FF 91 81 B1 FE 46 1F 03 19` です。
@@ -59,6 +69,9 @@ python acasinfo.py --raw "90 30 00 02 00"
 
 # GUI を起動する
 python acasinfo_gui.py
+
+# APDU 中継を起動する（既定は 127.0.0.1:40773）
+python astracas_proxy.py --port 40773 --reader 0
 ```
 
 ## ACAS のコマンドの特徴
