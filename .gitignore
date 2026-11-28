@@ -7,3 +7,7 @@ dist/
 bsi.txt
 *.mmts
 *.ts
+
+.yomiyasu/
+.agents/
+
