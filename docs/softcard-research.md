@@ -65,6 +65,22 @@ M2 セクションとして解析した結果（例: 20260817-0000 BSテレ東4K
 CAT が無いため EMM PID が特定できず、録画に EMM は含まれていない。
 自チップの CAS モジュール ID `09 21 9E A5 79 5D` をファイル全体から探しても一致なし。
 
+## ARIB STD-B61 英語版（v1.4-E1, 263 ページ）の確認
+
+規格を入手して該当箇所を読んだ。
+
+- 4.6.1.7 ECM Decryption:
+  "The decryption algorithm is not defined in this standard Volume 1, Part 2."
+- 4.6.3.7 EMM Decryption:
+  "The decryption algorithm is not defined in this standard Volume 1, Part 2."
+- Part 3 の 2.4.1 / 2.4.2 も「triple key system」と要件を述べるだけで、
+  具体的なアルゴリズムや鍵導出は記載しない。
+
+つまり **ECM 復号も EMM 復号も、規格では「定義しない」と明記されている**。
+公開仕様を読んでも、カード内部の復号処理をソフトで再現することはできない。
+CobaltCas が可能だったのは、B-CAS 青カードの鍵集合が公開されていたためで、
+ACAS ではそれに相当する情報が公開されていない。
+
 ## 結論
 
 この PC の録画と公開情報だけでは、ワークキーを取得できない。
